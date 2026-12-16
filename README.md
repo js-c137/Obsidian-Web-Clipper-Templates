@@ -1,21 +1,79 @@
-# 📎 Obsidian Web Clipper Templates
-### Scientific Literature Capture for Marine Geophysics Research
+# Obsidian Web Clipper Templates for Scientific Articles
 
-> Precision-engineered templates for clipping full-text scientific articles from **ScienceDirect**, **AGU/Wiley Online Library**, **Springer Nature**, **Science.org**, **PNAS**, **GeoScienceWorld**, **Oxford Academic (OUP)**, and **MDPI** directly into Obsidian — with structured metadata, clean article content, and citation-ready references.
+[![Release](https://img.shields.io/github/v/release/js-c137/obsidian-web-clipper-templates)](https://github.com/js-c137/obsidian-web-clipper-templates/releases/latest)
+[![License: MIT](https://img.shields.io/github/license/js-c137/obsidian-web-clipper-templates)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/js-c137/obsidian-web-clipper-templates?style=social)](https://github.com/js-c137/obsidian-web-clipper-templates/stargazers)
 
+Clip a journal article into Obsidian with one click and get a clean literature note: the article's metadata as properties, the full text with equations as LaTeX, the reference list, and space for your own notes.
+
+17 templates for the [Obsidian Web Clipper](https://obsidian.md/clipper) cover 16 publishers. Each one is matched to its site automatically, and every note gets the same properties in the same order, so Dataview queries and Bases work across your whole library.
+
+## What a clipped note looks like
+
+From [Dou et al. (2016)](https://ieeexplore.ieee.org/document/7445183), IEEE Geoscience and Remote Sensing Letters, saved as `Dou et al. (2016).md` (shortened):
+
+```markdown
 ---
+title: "An Aeromagnetic Compensation Coefficient-Estimating Method Robust to Geomagnetic Gradient"
+authors: ["Zhenjia Dou", "Qi Han", "Xiamu Niu", "Xiang Peng", "Hong Guo"]
+journal: "IEEE Geoscience and Remote Sensing Letters"
+volume: "13"
+issue: "5"
+pages: "611-615"
+published: 2016-05-01
+doi: "10.1109/LGRS.2015.2512927"
+keywords: ["Aeromagnetic compensation", "coefficient estimation", "geomagnetic field", "geomagnetic gradient"]
+status: "unread"
+tags: ["literature/ieee"]
+---
+## Calibration Flight and Analysis
 
-## Overview
+... the aircraft is supposed to perform a set of maneuvers including $\pm 10^{\circ}\ \text{rolls}$,
+$\pm 5^{\circ}\ \text{pitches}$, and $\pm 5^{\circ}\ \text{yaws}$ in four cardinal headings ...
 
-These templates were built through iterative DOM inspection and live testing to extract the maximum structured information from paywalled and open-access scientific articles. They are optimized for marine geophysics and earth science literature but work for any article on the supported platforms.
+$$
+H_{E}=H_{E0}+n_{x}\cos\alpha+n_{y}\cos\beta+n_{z}\cos\gamma\tag{5}
+$$
 
-Each template captures:
-- **Frontmatter metadata** — title, authors, journal, volume, date, DOI, abstract, keywords
-- **Full article body** — numbered sections with inline figures preserved in reading order
-- **Clean references** — formatted citations with DOI links, junk links stripped
-- **Personal note sections** — reading notes, key concepts, follow-up questions
+## References
 
-Files are saved as `Surname (Year).md` for immediate Zotero/Citations plugin compatibility.
+1. W. E. Tolles and J. D. Lawson, "Magnetic compensation of MAD equipped aircraft", 1950.
+```
+
+## Supported publishers
+
+| Publisher | Site | Notes |
+|---|---|---|
+| Elsevier | sciencedirect.com | plus a manual-only alternate template for awkward pages |
+| AGU / Wiley | onlinelibrary.wiley.com | current and early-2000s papers |
+| Springer Nature | link.springer.com | |
+| Taylor & Francis | tandfonline.com | |
+| Oxford Academic | academic.oup.com | |
+| GeoScienceWorld | pubs.geoscienceworld.org | |
+| AIP Publishing | pubs.aip.org | RSI, AIP Advances, JAP, ASA journals |
+| IEEE Xplore | ieeexplore.ieee.org | needs `ieee-prep.user.js` |
+| IOPscience | iopscience.iop.org | needs `iop-prep.user.js` |
+| arXiv | arxiv.org/html | HTML view; needs `arxiv-prep.user.js` |
+| MDPI | mdpi.com | |
+| Copernicus / EGU | *.copernicus.org, EGUsphere | |
+| Frontiers | frontiersin.org | |
+| PNAS | pnas.org | |
+| Science | science.org | |
+| ESS Open Archive | essopenarchive.org | preprints |
+
+Full text needs open access or a subscription. On an abstract-only page you still get the metadata, abstract and references, and the note links the PDF.
+
+## Quick start
+
+1. Install the [Obsidian Web Clipper](https://obsidian.md/clipper) in your browser.
+2. Download the zip from the [latest release](https://github.com/js-c137/obsidian-web-clipper-templates/releases/latest) and unzip it.
+3. In the Web Clipper: **Settings → Templates → Import**, and choose the `.json` files for the publishers you read.
+
+Open an article and clip it. The matching template is picked from the page address.
+
+**IEEE, IOP and arXiv** also need a small userscript, because those sites keep equations, keywords or references where the clipper cannot read them. Install [Tampermonkey](https://www.tampermonkey.net/), add the matching `*-prep.user.js` file, and in Chrome turn on **Allow User Scripts** for Tampermonkey (`chrome://extensions` → Tampermonkey → Details). Reload the article before clipping; the Tampermonkey icon shows a red **1** when the script is active.
+
+Notes are saved to `Research/Literature`. To use another folder, change **Note location** in each template's settings.
 
 ---
 
@@ -48,6 +106,8 @@ Names changed in Oct 2026: `date` → `published` (GSW, OUP, ScienceDirect, Fron
 ---
 
 ## Templates
+
+The property tables below cover the first eight templates. Notes on the others (AIP, IEEE, IOP, arXiv, Copernicus, Frontiers, ESSOAr, Taylor & Francis) are in [CLAUDE.md](CLAUDE.md#publisher-notes).
 
 ### 1. `ScienceDirect Article`
 **Trigger:** `/^https?:\/\/(www\.)?sciencedirect\.com\/science\/article\//` (regex)
@@ -327,17 +387,31 @@ Each template has a `triggers` list. The Web Clipper treats a plain-text trigger
 
 ```
 obsidian-web-clipper-templates/
-├── README.md                          ← this file
-├── sciencedirect-article.json         ← ScienceDirect / Elsevier
-├── agu-article.json                   ← AGU / Wiley Online Library
-├── springer-article.json              ← Springer Nature
-├── science-org-article.json           ← Science / AAAS
-├── pnas-article.json                  ← PNAS / National Academy of Sciences
-├── gsw-article.json                   ← GeoScienceWorld
-├── oup-article.json                   ← Oxford Academic (OUP)
-├── mdpi-article.json                  ← MDPI (all journals)
-├── aip-article.json                   ← AIP Publishing (pubs.aip.org)
-└── agu-article-old-style.json         ← Superseded by agu-article.json (no trigger; safe to delete)
+├── README.md
+├── CLAUDE.md                        ← maintainer notes: selectors and quirks per publisher
+├── LICENSE
+├── sciencedirect-article.json       ← Elsevier / ScienceDirect
+├── sciencedirect-alternate.json     ← ScienceDirect, manual fallback (no trigger)
+├── agu-article.json                 ← AGU / Wiley Online Library
+├── springer-article.json            ← Springer Nature
+├── tandf-article.json               ← Taylor & Francis Online
+├── oup-article.json                 ← Oxford Academic
+├── gsw-article.json                 ← GeoScienceWorld
+├── aip-article.json                 ← AIP Publishing
+├── ieee-article.json                ← IEEE Xplore (with ieee-prep.user.js)
+├── iop-article.json                 ← IOPscience (with iop-prep.user.js)
+├── arxiv-article.json               ← arXiv HTML view (with arxiv-prep.user.js)
+├── mdpi-article.json                ← MDPI
+├── copernicus-egu-article.json      ← Copernicus / EGU journals and EGUsphere
+├── frontiers-article.json           ← Frontiers
+├── pnas-article.json                ← PNAS
+├── science-org-article.json         ← Science
+├── essoar-article.json              ← ESS Open Archive preprints
+├── ieee-prep.user.js                ← userscripts (Tampermonkey)
+├── iop-prep.user.js
+├── arxiv-prep.user.js
+├── mathml-to-latex.user.js          ← optional: MathML to LaTeX on other sites
+└── fix_math.py                      ← optional: fix MathML left in existing notes (needs pandoc)
 ```
 
 ---
