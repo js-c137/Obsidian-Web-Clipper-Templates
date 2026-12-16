@@ -458,4 +458,22 @@ Key techniques used:
 
 ---
 
-*Templates tested on: Marine Geology, Geochemistry Geophysics Geosystems, Geophysical Research Letters, Journal of Geophysical Research, Earth and Planetary Science Letters, Journal of Marine Science and Engineering, Proceedings of the National Academy of Sciences — May 2026*
+## Tested on
+
+| Template | Journals | When | How |
+|---|---|---|---|
+| ScienceDirect, AGU, PNAS, MDPI | Marine Geology, G-Cubed, Geophysical Research Letters, Journal of Geophysical Research, Earth and Planetary Science Letters, Journal of Marine Science and Engineering, PNAS | May 2026 | clipped in Obsidian |
+| IEEE Xplore | IEEE Geoscience and Remote Sensing Letters | Nov 2026 | clipped in Obsidian |
+| IEEE Xplore | IEEE Sensors Journal | Oct 2026 | live page checked |
+| AGU / Wiley | Geophysical Research Letters (2002 and 2025 papers) | Oct 2026 | live page checked |
+| Springer | Marine Geophysical Research (2016 and 2026 papers) | Oct 2026 | live page checked |
+| IOPscience | Measurement Science and Technology | Oct 2026 | live page checked |
+| arXiv | arXiv HTML (cs.RO) | Oct 2026 | live page checked |
+| MDPI | Sensors | Oct 2026 | live page checked |
+| Science.org | Science | Nov 2026 | live page checked |
+| Copernicus / EGU | Geoscientific Instrumentation, Methods and Data Systems; Ocean Science | Nov 2026 | live page checked |
+| Frontiers | Frontiers in Marine Science | Nov 2026 | live page checked |
+| Taylor & Francis | Marine Georesources & Geotechnology | Nov 2026 | live page checked |
+| AIP Publishing | Review of Scientific Instruments; AIP Advances | Nov 2026 | live page checked |
+
+"Live page checked" means the selectors were inspected on a real article page (for Springer, Copernicus, Frontiers and AIP the whole template was also run through the Web Clipper's own template engine and Markdown converter), but the template has not yet been clipped in Obsidian. GeoScienceWorld, Oxford Academic and ESS Open Archive have not been re-checked since their templates were written. If a template fails on your article, please [open an issue](https://github.com/js-c137/obsidian-web-clipper-templates/issues) with the link.
