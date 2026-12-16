@@ -2,7 +2,7 @@
 
 ## Project
 
-A collection of 9 Obsidian Web Clipper JSON templates for clipping full-text scientific articles from major academic publishers, optimized for marine geophysics research.
+A collection of 17 Obsidian Web Clipper JSON templates (16 publishers) for clipping full-text scientific articles from major academic publishers, optimized for marine geophysics research.
 
 ## File Map
 
